@@ -10,6 +10,8 @@ import {
   InstagramLogo,
   LinkedinLogo,
   MapPin,
+  Phone,
+  WhatsappLogo,
   YoutubeLogo,
 } from '@phosphor-icons/react';
 import {
@@ -18,6 +20,7 @@ import {
   SERVICES,
   type ProjectCategory,
 } from '../data/siteData';
+import { telHref, useSiteData, whatsappHref } from '../lib/SiteDataContext';
 import { BrandLogoMark } from './BrandLogo';
 import { DarkChapterAtmosphere, RevealBlock } from './MotionPrimitives';
 
@@ -29,7 +32,6 @@ interface FooterProps {
   onRequestQuote: () => void;
 }
 
-const OFFICIAL_EMAIL = 'info@almnahry.com';
 
 const EXTRA_NAV_LINKS = [
   { label: 'القطاعات والأنشطة', href: '#sectors' },
@@ -73,6 +75,8 @@ export const Footer: React.FC<FooterProps> = ({
   onRequestQuote,
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const { contact } = useSiteData();
+  const OFFICIAL_EMAIL = contact.email;
 
   const handleCopyEmail = async () => {
     try {
@@ -303,6 +307,25 @@ export const Footer: React.FC<FooterProps> = ({
                     )}
                   </button>
                 </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <a
+                  href={telHref(contact.phone)}
+                  className="inline-flex items-center gap-2 text-sm text-white hover:text-[#60A5FA] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#60A5FA]" weight="bold" aria-hidden="true" />
+                  <span dir="ltr" className="font-mono text-xs sm:text-[13px]">{contact.phone}</span>
+                </a>
+                <a
+                  href={whatsappHref(contact.whatsapp, contact.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#25D366] text-[#052e16] text-xs font-bold hover:bg-[#1ebe5b] transition-colors"
+                >
+                  <WhatsappLogo className="w-4 h-4" weight="fill" aria-hidden="true" />
+                  <span>واتساب</span>
+                </a>
               </div>
 
               <div className="flex items-start gap-2 text-xs text-[#94A3B8] leading-relaxed">

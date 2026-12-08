@@ -1,8 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ArrowUpLeft, Check, ShieldCheck } from '@phosphor-icons/react';
 import {
-  ALL_PROJECTS,
-  FIELD_UPDATES,
   INDUSTRY_SECTORS,
   SAFETY_QUALITY_STANDARDS,
   SITE_IMAGES,
@@ -11,6 +9,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from '../data/siteData';
+import { useSiteData } from '../lib/SiteDataContext';
 import { CinematicImageReveal, DarkChapterAtmosphere, RevealBlock } from './MotionPrimitives';
 
 interface SectorsAndWhySectionProps {
@@ -249,6 +248,7 @@ interface FieldUpdatesSectionProps {
 }
 
 export const FieldUpdatesSection: React.FC<FieldUpdatesSectionProps> = ({ onSelectProject }) => {
+  const { allProjects: ALL_PROJECTS, fieldUpdates: FIELD_UPDATES } = useSiteData();
   const handleOpenUpdateProject = (projectId: string) => {
     const found = ALL_PROJECTS.find((p) => p.id === projectId);
     if (found) {

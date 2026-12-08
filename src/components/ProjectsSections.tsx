@@ -2,12 +2,11 @@ import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpLeft, FolderOpen, Images } from '@phosphor-icons/react';
 import {
-  COMPLETED_PROJECTS,
-  CURRENT_PROJECTS,
   PROJECT_CATEGORIES,
   type ProjectCategory,
   type ProjectItem,
 } from '../data/siteData';
+import { useSiteData } from '../lib/SiteDataContext';
 import {
   BASE_EASE,
   CinematicImageReveal,
@@ -27,6 +26,7 @@ export const ProjectsSections: React.FC<ProjectsSectionsProps> = ({
   onCategoryChange,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const { completedProjects: COMPLETED_PROJECTS, currentProjects: CURRENT_PROJECTS } = useSiteData();
 
   const filteredCompleted =
     selectedCategory === 'all'

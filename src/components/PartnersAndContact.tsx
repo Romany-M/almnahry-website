@@ -7,9 +7,12 @@ import {
   Copy,
   EnvelopeSimple,
   PaperPlaneTilt,
+  Phone,
   Plus,
+  WhatsappLogo,
 } from '@phosphor-icons/react';
-import { FAQ_ITEMS, PARTNERS, QUOTATION_SCOPES } from '../data/siteData';
+import { FAQ_ITEMS, QUOTATION_SCOPES } from '../data/siteData';
+import { telHref, useSiteData, whatsappHref } from '../lib/SiteDataContext';
 import { BASE_EASE, DarkChapterAtmosphere, RevealBlock } from './MotionPrimitives';
 
 export type InquiryMode = 'general' | 'quotation';
@@ -40,9 +43,9 @@ interface FormErrors {
   message?: string;
 }
 
-const OFFICIAL_EMAIL = 'info@almnahry.com';
-
 export const PartnersAndContact: React.FC<PartnersAndContactProps> = ({ inquiryPreset }) => {
+  const { partners: PARTNERS, contact } = useSiteData();
+  const OFFICIAL_EMAIL = contact.email;
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0].id);
   const [inquiryMode, setInquiryMode] = useState<InquiryMode>('general');
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -153,7 +156,15 @@ export const PartnersAndContact: React.FC<PartnersAndContactProps> = ({ inquiryP
                       aria-hidden="true"
                       className="w-13 h-13 rounded-2xl flex items-center justify-center bg-[#071121] text-white font-[Cairo] text-lg font-extrabold group-hover:bg-[#2563EB] transition-colors duration-300 shrink-0"
                     >
-                      {partner.monogram}
+                      {partner.logoUrl ? (
+                        <img
+                          src={partner.logoUrl}
+                          alt={partner.name}
+                          className="w-full h-full object-contain rounded-2xl bg-white p-1.5"
+                        />
+                      ) : (
+                        partner.monogram
+                      )}
                     </div>
                     <span className="font-mono text-xs font-semibold text-[#2563EB] tabular-nums">
                       0{index + 1}
@@ -164,7 +175,9 @@ export const PartnersAndContact: React.FC<PartnersAndContactProps> = ({ inquiryP
                     <h3 className="font-[Cairo] text-xl font-extrabold text-[#071121]">
                       {partner.name}
                     </h3>
-                    <span className="text-xs font-semibold text-[#2563EB]">{partner.sector}</span>
+                    {partner.sector && (
+                      <span className="text-xs font-semibold text-[#2563EB]">{partner.sector}</span>
+                    )}
                     <p className="text-sm leading-[1.8] text-[#475569] pt-1">
                       {partner.collaboration}
                     </p>
@@ -318,6 +331,26 @@ export const PartnersAndContact: React.FC<PartnersAndContactProps> = ({ inquiryP
                       </>
                     )}
                   </button>
+                </div>
+                <div className="h-px w-full bg-white/10" aria-hidden="true" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    href={telHref(contact.phone)}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/[0.06] border border-white/12 text-sm font-semibold text-white hover:border-[#3B82F6] hover:bg-white/[0.1] transition-colors"
+                  >
+                    <Phone className="w-5 h-5 text-[#60A5FA]" weight="bold" aria-hidden="true" />
+                    <span>اتصل بنا</span>
+                    <span dir="ltr" className="font-mono text-xs text-[#CBD5E1]">{contact.phone}</span>
+                  </a>
+                  <a
+                    href={whatsappHref(contact.whatsapp, contact.whatsappMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] text-[#052e16] text-sm font-bold hover:bg-[#1ebe5b] transition-colors"
+                  >
+                    <WhatsappLogo className="w-5 h-5" weight="fill" aria-hidden="true" />
+                    <span>تواصل عبر واتساب</span>
+                  </a>
                 </div>
                 <div className="h-px w-full bg-white/10" aria-hidden="true" />
                 <div className="flex items-center justify-between gap-3 text-xs text-[#94A3B8]">

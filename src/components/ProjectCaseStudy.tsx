@@ -9,7 +9,8 @@ import {
   Images,
   MapPin,
 } from '@phosphor-icons/react';
-import { ALL_PROJECTS, type ProjectItem } from '../data/siteData';
+import { type ProjectItem } from '../data/siteData';
+import { useSiteData } from '../lib/SiteDataContext';
 import { BrandLogoMark } from './BrandLogo';
 import {
   BASE_EASE,
@@ -34,6 +35,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
 }) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { allProjects: ALL_PROJECTS } = useSiteData();
 
   const relatedProjects = ALL_PROJECTS.filter((p) => p.id !== project.id)
     .sort((a, b) => {
