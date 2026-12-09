@@ -32,12 +32,19 @@ export interface PartnerView extends PartnerItem {
 }
 
 /* ---------- تحويل صفوف قاعدة البيانات إلى الأشكال التي يستخدمها الموقع ---------- */
+const resolveCategory = (raw: string | null | undefined) => {
+  const text = (raw ?? '').trim();
+  const known = PROJECT_CATEGORIES.find((c) => c.id !== 'all' && (c.id === text || c.label === text));
+  return known
+    ? { category: known.id, label: known.label }
+    : { category: text || 'أخرى', label: text || 'أخرى' };
+};
+
 export const rowToProject = (r: any): ProjectItem => ({
   id: r.id,
   title: r.title ?? '',
-  category: r.category ?? 'structural',
-  categoryLabel:
-    PROJECT_CATEGORIES.find((c) => c.id === r.category)?.label ?? r.category ?? '',
+  category: resolveCategory(r.category).category,
+  categoryLabel: resolveCategory(r.category).label,
   location: r.location ?? '',
   year: r.year ?? '',
   duration: r.duration ?? '',

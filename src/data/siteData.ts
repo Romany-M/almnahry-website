@@ -30,7 +30,8 @@ export interface ServiceItem {
   imageAlt: string;
 }
 
-export type ProjectCategory = 'all' | 'structural' | 'commercial' | 'finishing';
+// التصنيف نص حر: 'all' للكل، والقيم المعروفة structural / commercial / finishing، وأي نص آخر يكتبه صاحب الموقع
+export type ProjectCategory = string;
 
 export interface ProjectGalleryImage {
   src: string;
@@ -42,7 +43,7 @@ export interface ProjectGalleryImage {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: Exclude<ProjectCategory, 'all'>;
+  category: ProjectCategory;
   categoryLabel: string;
   location: string;
   year: string;

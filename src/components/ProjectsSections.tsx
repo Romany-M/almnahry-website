@@ -28,6 +28,15 @@ export const ProjectsSections: React.FC<ProjectsSectionsProps> = ({
   const shouldReduceMotion = useReducedMotion();
   const { completedProjects: COMPLETED_PROJECTS, currentProjects: CURRENT_PROJECTS } = useSiteData();
 
+  const categoryTabs = React.useMemo(() => {
+    const present = Array.from(new Set(COMPLETED_PROJECTS.map((p) => p.category)));
+    const known = PROJECT_CATEGORIES.filter((c) => c.id !== 'all' && present.includes(c.id));
+    const custom = present
+      .filter((c) => !PROJECT_CATEGORIES.some((k) => k.id === c))
+      .map((c) => ({ id: c, label: c }));
+    return [PROJECT_CATEGORIES[0], ...known, ...custom];
+  }, [COMPLETED_PROJECTS]);
+
   const filteredCompleted =
     selectedCategory === 'all'
       ? COMPLETED_PROJECTS
@@ -64,7 +73,7 @@ export const ProjectsSections: React.FC<ProjectsSectionsProps> = ({
                 aria-label="تصفية المشاريع المنفذة"
                 className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-[#F1F5F9] border border-[#071121]/8"
               >
-                {PROJECT_CATEGORIES.map((category) => {
+                {categoryTabs.map((category) => {
                   const isActive = selectedCategory === category.id;
                   return (
                     <button

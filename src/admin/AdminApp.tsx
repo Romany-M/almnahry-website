@@ -55,7 +55,7 @@ const errMsg = (e: any) => e?.message || 'حدث خطأ غير متوقع';
 
 /* ================================ الحقول ================================= */
 
-type FieldType = 'text' | 'textarea' | 'number' | 'select' | 'image' | 'lines' | 'gallery' | 'project';
+type FieldType = 'text' | 'combo' | 'textarea' | 'number' | 'select' | 'image' | 'lines' | 'gallery' | 'project';
 interface Field {
   key: string;
   label: string;
@@ -65,24 +65,21 @@ interface Field {
   hint?: string;
 }
 
-const CATEGORY_OPTIONS = PROJECT_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
-  value: c.id,
-  label: c.label,
-}));
+const KNOWN_CATEGORY_LABELS = PROJECT_CATEGORIES.filter((c) => c.id !== 'all').map((c) => c.label);
 
 const projectCommon: Field[] = [
   { key: 'title', label: 'اسم المشروع', type: 'text', required: true },
-  { key: 'category', label: 'التصنيف', type: 'select', options: CATEGORY_OPTIONS, required: true },
+  { key: 'category', label: 'التصنيف (اكتب أي تصنيف تريده، أو اختر من المقترحات)', type: 'combo', required: true },
   { key: 'location', label: 'الموقع', type: 'text' },
   { key: 'year', label: 'السنة', type: 'text' },
   { key: 'image_url', label: 'الصورة الرئيسية', type: 'image' },
   { key: 'summary', label: 'وصف مختصر (يظهر على الكارت)', type: 'textarea' },
   { key: 'overview', label: 'نبذة تفصيلية', type: 'textarea' },
   { key: 'duration', label: 'مدة التنفيذ', type: 'text' },
+  { key: 'structural_spec', label: 'المواصفة البارزة', type: 'text' },
   { key: 'area', label: 'المساحة', type: 'text' },
   { key: 'client_type', label: 'نوع العميل', type: 'text' },
   { key: 'scope', label: 'نطاق الأعمال', type: 'text' },
-  { key: 'structural_spec', label: 'المواصفات الإنشائية', type: 'text' },
   { key: 'challenge', label: 'التحدي', type: 'textarea' },
   { key: 'solution', label: 'الحل', type: 'textarea' },
   { key: 'highlights', label: 'أبرز النقاط (كل نقطة في سطر)', type: 'lines' },
@@ -346,6 +343,24 @@ const CrudTab: React.FC<CrudProps> = ({
                 onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
               />
             )}
+            {f.type === 'combo' && (
+              <>
+                <input
+                  className={inputCls}
+                  required={f.required}
+                  list={`list-${f.key}`}
+                  value={form[f.key] ?? ''}
+                  onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+                />
+                <datalist id={`list-${f.key}`}>
+                  {Array.from(
+                    new Set([...KNOWN_CATEGORY_LABELS, ...rows.map((r) => r[f.key]).filter(Boolean)]),
+                  ).map((o: any) => (
+                    <option key={o} value={o} />
+                  ))}
+                </datalist>
+              </>
+            )}
             {f.type === 'number' && (
               <input
                 type="number"
@@ -579,7 +594,7 @@ const ImportPanel: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         rows.push({
           status: p.status,
           title: p.title,
-          category: p.category,
+          category: p.categoryLabel,
           location: p.location,
           year: p.year,
           duration: p.duration,
